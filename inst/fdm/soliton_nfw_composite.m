@@ -77,24 +77,25 @@ function comp = soliton_nfw_composite(r, rho, r_c_guess, virRad, varargin)
   % -----------------------------------------------------------------------
   % Input parsing
   % -----------------------------------------------------------------------
-  p = inputParser;
-  addParameter(p, 'mRangeSol',             [2.0, 3.5],  @(x) isnumeric(x) && numel(x) == 2);
-  addParameter(p, 'mRangeNFW',             [3.5, 10.0], @(x) isnumeric(x) && numel(x) == 2);
-  addParameter(p, 'SelectionMetric',       'chi2',      @(x) ischar(x) || isstring(x));
-  addParameter(p, 'RetryOnNoIntersection', false,       @(x) islogical(x) || isnumeric(x));
-  addParameter(p, 'RetryTarget',           'soliton',   @(x) ischar(x) || isstring(x));
-  addParameter(p, 'RetryField',            'min',       @(x) ischar(x) || isstring(x));
-  addParameter(p, 'RetryStep',             0.2,         @(x) isnumeric(x) && isscalar(x) && x > 0);
-  addParameter(p, 'RetryMax',              10,          @(x) isnumeric(x) && isscalar(x) && x >= 0);
-  addParameter(p, 'Verbose',               true,        @(x) islogical(x) || isnumeric(x));
-  addParameter(p, 'VerboseFindBestM',      true,        @(x) islogical(x) || isnumeric(x));
-  parse(p, varargin{:});
-  opt = p.Results;
+  opt.mRangeSol             = [2.0, 3.5];
+  opt.mRangeNFW             = [3.5, 10.0];
+  opt.SelectionMetric       = 'chi2';
+  opt.RetryOnNoIntersection = false;
+  opt.RetryTarget           = 'soliton';
+  opt.RetryField            = 'min';
+  opt.RetryStep             = 0.2;
+  opt.RetryMax              = 10;
+  opt.Verbose               = true;
+  opt.VerboseFindBestM      = true;
+
+  for i = 1:2:length(varargin)
+     opt.(varargin{i}) = varargin{i+1};
+  end
 
   mRangeSol          = opt.mRangeSol;
   mRangeNFW          = opt.mRangeNFW;
-  selectionMetricSol = lower(string(opt.SelectionMetric));
-  selectionMetricNFW = lower(string(opt.SelectionMetric));
+  selectionMetricSol = lower(opt.SelectionMetric);
+  selectionMetricNFW = lower(opt.SelectionMetric);
   verboseComposite   = logical(opt.Verbose);
   verboseFindBestM   = logical(opt.VerboseFindBestM);
 
