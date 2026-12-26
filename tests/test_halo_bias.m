@@ -25,6 +25,7 @@
     Delta   = 200;
     M       = logspace(10, 14, numel(sigma)); % [h^-1 Msun], dummy for WDM
     Mhm     = 1e11;                           % dummy half-mode mass
+    cosmo.m22 = 1.0;   % boson mass in units of 1e-22 eV
 
     % ---------------------------------------------------------------------
     % 3. FUNCTION VISIBILITY CHECK
