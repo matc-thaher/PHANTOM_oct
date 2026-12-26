@@ -194,7 +194,7 @@ function b = halo_bias(model, sigma, delta_c, varargin)
         case 'fdm'
             Delta = 200;
             z     = 0;
-            cosmo = struct();
+            cosmo = struct(); M=[];
             if length(varargin) >= 1 && ~isempty(varargin{1}), Delta = varargin{1}; end
             if length(varargin) >= 2 && ~isempty(varargin{2}), z     = varargin{2}; end
             if length(varargin) >= 3 && ~isempty(varargin{3}), cosmo = varargin{3}; end
@@ -231,7 +231,8 @@ function b = halo_bias(model, sigma, delta_c, varargin)
                 delta_c = collapse_overdensity();   % CDM fallback
             end
 
-            b = halo_bias_SMT01(sigma, delta_c, Delta, z, cosmo);
+            % b = halo_bias_SMT01(sigma, delta_c, Delta, z, cosmo);
+            b = halo_bias_Tinker10(sigma, delta_c, Delta, z, cosmo);
 
         % ----------------------------------------------------------
         % Unknown model key

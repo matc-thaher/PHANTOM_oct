@@ -6,8 +6,8 @@ function [mRangeSol_new, mRangeNFW_new] = snc_update_m_ranges( ...
 
   mRangeSol_new = mRangeSol;
   mRangeNFW_new = mRangeNFW;
-  retryTarget = lower(retryTarget);
-  retryField  = lower(retryField);
+  retryTarget   = lower(string(retryTarget));
+  retryField    = lower(string(retryField));
 
   switch retryTarget
     case "soliton"
